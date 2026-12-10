@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090812"><title>Gf-Mode Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Vazirmatn','sans-serif']}}}}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="boot" class="boot-screen">
+    <div class="boot-brand"><span class="brand-glyph">G</span><span>Gf-Mode <b>Pro</b></span></div>
+    <div class="boot-loader"><i></i><i></i><i></i></div>
+    <p>در حال آماده‌سازی فضای اختصاصی</p><small>شخصیت‌ها و منابع در حال بررسی هستند</small>
+  </div>
+  <div id="app" class="app-shell is-hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#" id="homeLink"><span class="brand-glyph">G</span><span>Gf-Mode <b>Pro</b></span></a>
+      <div class="side-label">فضای کاربری</div>
+      <button class="nav-item active" id="navHome"><span>⌂</span> خانه</button>
+      <button class="nav-item" id="navSettings"><span>⚙</span> تنظیمات</button>
+      <div class="sidebar-bottom"><span class="online-pulse"></span><span>رابط کاربری آماده است</span><small>نسخه ۲.۰</small></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div><div class="top-kicker">فضای شخصی تو</div><div class="top-title" id="topTitle">شخصیت‌ها</div></div>
+        <div class="top-actions"><span class="connection"><i></i> آماده</span><button class="round-btn" id="themeQuick" title="تغییر پوسته">◐</button><button class="round-btn" id="settingsQuick" title="تنظیمات">⚙</button></div>
+      </header>
+      <section id="homeView" class="view">
+        <div class="hero-panel">
+          <div class="hero-copy"><span class="hero-chip"><i></i> تجربه گفت‌وگوی شخصی</span><h1>گفت‌وگوی تو،<br><em>دنیای تو</em></h1><p>شخصیت مورد علاقه‌ات را انتخاب کن و وارد فضای گفت‌وگوی اختصاصی خودت شو.</p></div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-core">✦</div><span class="spark s1">✧</span><span class="spark s2">✦</span></div>
+          <div class="hero-index">01 <span>/ 03</span></div>
+        </div>
+        <div class="section-heading"><div><span class="section-overline">انتخاب همراه</span><h2>شخصیت‌ها</h2></div><span class="section-count">۳ شخصیت بزرگسال</span></div>
+        <div id="characterGrid" class="character-grid"></div>
+      </section>
+
+      <section id="chatView" class="view hidden">
+        <div class="chat-layout">
+          <div class="chat-panel">
+            <div class="chat-header"><button class="round-btn" id="backHome">→</button><div class="chat-avatar" id="chatAvatar"></div><div class="chat-person"><b id="chatName"></b><small>شخصیت بزرگسال · آماده گفت‌وگو</small></div><span class="chat-spacer"></span><span class="secure-tag">گفت‌وگوی خصوصی</span></div>
+            <div id="messages" class="messages"></div>
+            <form id="chatForm" class="composer"><button class="send-btn" type="submit" aria-label="ارسال">➤</button><input id="messageInput" placeholder="پیامت را بنویس..." autocomplete="off"><span class="composer-hint">Enter ↵</span></form>
+            <div class="chat-footnote">برای نمایش تصویر آزمایشی، دستور <code>/node</code> را ارسال کن.</div>
+          </div>
+          <aside class="chat-aside"><div class="aside-card"><div class="aside-label">شخصیت فعال</div><div class="aside-avatar" id="asideAvatar"></div><h3 id="asideName"></h3><p id="asideDescription"></p><div class="aside-rule"></div><div class="aside-meta"><span>وضعیت</span><b><i></i> آماده</b></div></div><div class="aside-tip"><span>✦</span><p>تنظیمات صدا و مدل‌ها از پنل تنظیمات قابل تغییر هستند.</p></div></aside>
+        </div>
+      </section>
+
+      <section id="settingsView" class="view hidden">
+        <div class="settings-intro"><span class="section-overline">کنترل تجربه</span><h1>تنظیمات</h1><p>پروفایل، صدا، مدل‌ها و ظاهر برنامه را مدیریت کن.</p></div>
+        <div class="settings-grid">
+          <article class="settings-card"><div class="settings-card-title"><span>◉</span><div><h3>پروفایل</h3><p>اطلاعات نمایشی حساب</p></div></div>
+            <label>نام نمایشی<input id="profileName" placeholder="نام شما"></label><label>نام کاربری<input id="profileUsername" placeholder="نام کاربری"></label><label>شماره تلفن<input id="profilePhone" type="tel" placeholder="شماره تلفن"></label>
+          </article>
+          <article class="settings-card"><div class="settings-card-title"><span>♫</span><div><h3>کنترل صدا</h3><p>تنظیمات صدای شخصیت‌ها</p></div></div>
+            <label class="range-label">سرعت <output id="speedValue">۱٫۰</output><input id="voiceSpeed" type="range" min=".5" max="2" step=".1" value="1"></label>
+            <label class="range-label">زیر و بمی <output id="pitchValue">۱٫۰</output><input id="voicePitch" type="range" min=".5" max="2" step=".1" value="1"></label>
+            <label class="range-label">بلندی صدا <output id="volumeValue">۸۰٪</output><input id="voiceVolume" type="range" min="0" max="100" step="1" value="80"></label>
+          </article>
+          <article class="settings-card wide-card"><div class="settings-card-title"><span>✧</span><div><h3>مدل‌های هوش مصنوعی</h3><p>انتخاب مدل متنی و تصویری برای هر شخصیت</p></div></div><div id="modelSettings" class="model-settings"></div></article>
+          <article class="settings-card"><div class="settings-card-title"><span>◐</span><div><h3>پوسته برنامه</h3><p>انتخاب حالت نمایش</p></div></div><div class="theme-row"><div><b>حالت روشن</b><small>تغییر رنگ پس‌زمینه و پنل‌ها</small></div><label class="switch"><input id="themeToggle" type="checkbox"><span></span></label></div></article>
+        </div>
+        <div class="settings-actions"><button id="saveSettings" class="primary-btn">ذخیره تغییرات <span>←</span></button></div>
+      </section>
+      <footer>Gf-Mode Pro <span>✦</span> ساخته‌شده برای تجربه‌ای شخصی</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body></html>

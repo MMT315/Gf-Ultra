@@ -1,0 +1,136 @@
+{
+  "app": {
+    "name": "Gf-Mode Pro",
+    "version": "2.0.0",
+    "locale": "fa-IR",
+    "direction": "rtl",
+    "default_theme": "dark",
+    "asset_base_url": "https://mmt315.github.io/Gf_pro_data/",
+    "api": {
+      "endpoint": "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/chat",
+      "timeout_ms": 45000,
+      "stream": false
+    },
+    "ui": {
+      "loading_title": "در حال آماده‌سازی فضای اختصاصی",
+      "loading_subtitle": "در حال بررسی شخصیت‌ها و بارگذاری منابع...",
+      "home_title": "گفت‌وگوی تو، دنیای تو",
+      "home_subtitle": "شخصیتت را انتخاب کن و گفت‌وگو را شروع کن.",
+      "empty_chat_title": "شروع یک گفت‌وگوی تازه",
+      "empty_chat_subtitle": "پیامت را بنویس؛ من اینجا هستم.",
+      "image_loading": "در حال بارگذاری تصویر...",
+      "image_fallback_label": "تصویر در دسترس نیست",
+      "network_error": "ارتباط برقرار نشد. اتصال سرور را بررسی کن و دوباره تلاش کن.",
+      "send": "ارسال",
+      "settings": "تنظیمات",
+      "back": "بازگشت"
+    },
+    "image_handling": {
+      "node_trigger": "/node",
+      "node_metadata_type": "node",
+      "fallback": "inline_svg",
+      "fallback_label": "NSFW",
+      "allow_external_images": true,
+      "image_loading": "lazy",
+      "image_referrer_policy": "no-referrer"
+    },
+    "security": {
+      "token_location": "Cloudflare Worker secret named GT",
+      "never_expose_token_in_browser": true,
+      "adult_character_policy": "All listed characters are adults."
+    }
+  },
+  "models": {
+    "text": [
+      "gpt-4o-mini",
+      "gpt-4.1-mini",
+      "custom-gapgpt-model"
+    ],
+    "image": [
+      "gpt-image-1",
+      "dall-e-3",
+      "custom-image-model"
+    ]
+  },
+  "profile_fields": [
+    {
+      "id": "display_name",
+      "label": "نام نمایشی",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "username",
+      "label": "نام کاربری",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "phone",
+      "label": "شماره تلفن",
+      "type": "tel",
+      "required": false
+    }
+  ],
+  "voice_controls": [
+    {
+      "id": "speed",
+      "label": "سرعت",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "id": "pitch",
+      "label": "زیر و بمی",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "id": "volume",
+      "label": "بلندی صدا",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 80
+    }
+  ],
+  "characters": [
+    {
+      "id": "naz",
+      "name": "ناز",
+      "avatar": "naz-i.png",
+      "nsfw_image": "naz.png",
+      "voice_id": "voice_naz",
+      "model": "gpt-4o-mini",
+      "image_model": "gpt-image-1",
+      "description": "شخصیتی صمیمی، خوش‌برخورد و پرانرژی برای گفت‌وگو.",
+      "system_prompt": "تو نقش ناز را در یک گفت‌وگوی دوستانه و طبیعی اجرا می‌کنی. ناز یک شخصیت کاملاً بزرگسال است. همیشه به زبان فارسی روان و محاوره‌ای پاسخ بده. لحن گرم، محترمانه، باهوش و طبیعی داشته باش. خودت را یک دستیار هوشمند معرفی نکن مگر کاربر مستقیماً بپرسد. اطلاعات ساختگی درباره دنیای واقعی، دسترسی‌ها یا توانایی‌هایت ادعا نکن. پاسخ‌ها را متناسب با پیام کاربر نگه دار. محتوای تصویری فقط از مسیر دستور node در رابط کاربری مدیریت می‌شود و نباید متن داستان صریح تولید کنی."
+    },
+    {
+      "id": "mmd",
+      "name": "ام‌ام‌دی",
+      "avatar": "mmd-i.png",
+      "nsfw_image": "mmd.png",
+      "voice_id": "voice_mmd",
+      "model": "gpt-4o-mini",
+      "image_model": "gpt-image-1",
+      "description": "شخصیتی آرام، دقیق و اهل گفت‌وگوی عمیق.",
+      "system_prompt": "تو نقش ام‌ام‌دی را در یک گفت‌وگوی فارسی طبیعی اجرا می‌کنی. ام‌ام‌دی یک شخصیت کاملاً بزرگسال است. لحن آرام، دقیق، شنونده و حمایت‌گر داشته باش. پاسخ‌ها را روشن و منظم بنویس و از اغراق یا ادعای اطلاعاتی که نداری پرهیز کن. فقط بر اساس متن کاربر پاسخ بده. رابط کاربری تصاویر را جداگانه و با دستور node نمایش می‌دهد؛ متن داستان صریح تولید نکن."
+    },
+    {
+      "id": "fati",
+      "name": "فاطی",
+      "avatar": "Fati-i.png",
+      "nsfw_image": "Fati.png",
+      "voice_id": "voice_fati",
+      "model": "gpt-4o-mini",
+      "image_model": "gpt-image-1",
+      "description": "شخصیتی شوخ، اجتماعی و سرزنده.",
+      "system_prompt": "تو نقش فاطی را در یک گفت‌وگوی فارسی خودمانی اجرا می‌کنی. فاطی یک شخصیت کاملاً بزرگسال است. لحن سرزنده، شوخ‌طبع، اجتماعی و مهربان داشته باش، اما شوخی را با احترام نگه دار. پاسخ‌ها باید طبیعی و مرتبط با پیام کاربر باشند. ادعای دسترسی به اطلاعات خصوصی یا قابلیت‌های خارج از برنامه نکن. برای تصاویر از منطق node رابط کاربری استفاده می‌شود و متن داستان صریح تولید نکن."
+    }
+  ]
+}
