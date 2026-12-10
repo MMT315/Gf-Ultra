@@ -5,7 +5,7 @@
     "locale": "fa-IR",
     "direction": "rtl",
     "default_theme": "dark",
-    "asset_base_url": "https://mmt315.github.io/Gf_pro_data/",
+    "asset_base_url": "https://mmt315.github.io/Gf_ultra/",
     "api": {
       "endpoint": "https://gf-ultra-api.game-m-m-t-s0.workers.dev/chat",
       "timeout_ms": 45000,
