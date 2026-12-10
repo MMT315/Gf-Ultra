@@ -5,7 +5,7 @@
     "locale": "fa-IR",
     "direction": "rtl",
     "default_theme": "dark",
-    "asset_base_url": "https://mmt315.github.io/Gf_ultra/",
+    "asset_base_url": "https://mmt315.github.io/Gf-Ultra/",
     "api": {
       "endpoint": "https://gf-ultra-api.game-m-m-t-s0.workers.dev/chat",
       "timeout_ms": 45000,
@@ -101,7 +101,7 @@
   "characters": [
     {
       "id": "naz",
-      "name": "ناز",
+      "name": "ممد کسمو بخووورر",
       "avatar": "naz-i.png",
       "nsfw_image": "naz.png",
       "voice_id": "voice_naz",
@@ -123,7 +123,7 @@
     },
     {
       "id": "fati",
-      "name": "فاطی",
+      "name": "کیر ممد تو کونممم",
       "avatar": "Fati-i.png",
       "nsfw_image": "Fati.png",
       "voice_id": "voice_fati",
